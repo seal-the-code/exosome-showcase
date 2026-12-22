@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>外泌體研究主題知識庫 — 六大主題摘要唯讀展示</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="外泌體與皮膚科學六大核心主題跨文獻知識摘要（唯讀展示版）。" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=3" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64x64.png?v=3" />
+  <link rel="shortcut icon" href="./favicon.ico?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3" />
+  <meta name="apple-mobile-web-app-title" content="外泌體主題摘要" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-subtle: #efede6;
+      --surface-hover: #f3f1eb;
+      --border: #e2dfd6;
+      --border-strong: #cbc6b8;
+      --text: #1c1f24;
+      --text-secondary: #535a66;
+      --text-muted: #7b8290;
+      --accent: #1d4ed8;
+      --accent-soft: #e8effd;
+      --accent-text: #1e40af;
+      --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 24, 31, 0.08);
+      --radius: 12px;
+
+      /* 6 Topic Category Scientific Palette */
+      --c-01: #2563eb; /* 外泌體基礎認知 */
+      --c-02: #db2777; /* 肌膚應用與實證 */
+      --c-03: #0d9488; /* 頭皮與養髮實證 */
+      --c-04: #6366f1; /* 皮膚科學基礎 */
+      --c-05: #d97706; /* 產品開發與穩定性 */
+      --c-06: #dc2626; /* 法規標準與市場趨勢 */
+    }
+
+    [data-theme="dark"] {
+      --bg: #111418;
+      --surface: #181c22;
+      --surface-subtle: #20262e;
+      --surface-hover: #252c36;
+      --border: #2a313c;
+      --border-strong: #3b4454;
+      --text: #eef1f5;
+      --text-secondary: #adb6c4;
+      --text-muted: #7c8799;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-text: #93c5fd;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+      --c-01: #60a5fa;
+      --c-02: #f472b6;
+      --c-03: #2dd4bf;
+      --c-04: #818cf8;
+      --c-05: #fbbf24;
+      --c-06: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .readonly-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:focus-visible,
+    .overview-card:focus-visible,
+    .topic-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    /* Hero */
+    .hero-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-left h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-left p {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 780px;
+      font-size: 13.5px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 6-Topic Overview Card Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .overview-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .overview-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--topic-color);
+      opacity: 0.85;
+      transition: opacity 0.16s ease, height 0.16s ease;
+    }
+
+    .overview-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .overview-card.active {
+      border-color: var(--topic-color);
+      background: color-mix(in srgb, var(--topic-color) 5%, var(--surface));
+      box-shadow: var(--shadow-md);
+    }
+
+    .overview-card.active::before {
+      opacity: 1;
+      height: 5px;
+    }
+
+    .overview-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--topic-color) 13%, transparent);
+      color: var(--topic-color);
+    }
+
+    .active-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--topic-color);
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .overview-card.active .active-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [data-theme="dark"] .active-tag {
+      color: #0e1116;
+    }
+
+    .overview-card-title {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .overview-card-scope {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Topic Summary Detail Section */
+    .detail-anchor {
+      scroll-margin-top: 84px;
+    }
+
+    .topic-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .topic-pill.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .topic-header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--topic-color);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topic-header-main {
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .topic-header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .topic-header-title h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .topic-header-scope {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      max-width: 760px;
+    }
+
+    .topic-nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* 3-Column Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-box-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--topic-color) 14%, transparent);
+      color: var(--topic-color);
+      flex-shrink: 0;
+    }
+
+    .summary-box h4 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .summary-body {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .summary-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--topic-color);
+      opacity: 0.78;
+    }
+
+    .summary-list li.todo-item {
+      padding-left: 0;
+    }
+
+    .summary-list li.todo-item::before {
+      display: none;
+    }
+
+    .summary-para {
+      margin: 0 0 10px;
+    }
+    .summary-para:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    /* Completed Scientific Papers & Takeaways Section */
+    .papers-section {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .papers-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .papers-section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .papers-section-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .papers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .paper-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 16px 18px;
+      transition: border-color 0.15s ease;
+    }
+
+    .paper-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .paper-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .paper-year {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--topic-color) 13%, transparent);
+      color: var(--topic-color);
+    }
+
+    .paper-subtype {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .paper-journal {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .paper-doi-link {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .paper-doi-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
+    .paper-title {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .paper-takeaway {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--topic-color);
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+
+    .paper-takeaway-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--topic-color);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .paper-takeaway-body {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .paper-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .paper-tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .papers-empty {
+      padding: 22px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 16px 14px 44px; }
+      .brand-sub { flex-direction: column; align-items: flex-start; gap: 1px; }
+      .brand-sub-sep { display: none; }
+      .overview-grid { grid-template-columns: 1fr; }
+      .topic-header-card {
+        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .topic-header-main { min-width: 0; }
+      .topic-nav-btns {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .summary-box { padding: 16px; }
+      .papers-section { padding: 16px; }
+      .paper-card { padding: 14px; }
+      .paper-doi-link { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-mark" src="./icon-192.png?v=3" alt="外泌體研究主題知識庫" width="42" height="42" />
+        <div>
+          <h1 class="brand-title">
+            外泌體研究主題知識庫
+            <span class="readonly-pill">唯讀展示版</span>
+          </h1>
+          <div class="brand-sub">
+            <span>六大核心主題跨文獻摘要</span>
+            <span class="brand-sub-sep" aria-hidden="true">·</span>
+            <span id="syncStatusLabel">載入摘要中…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="btnRefresh" title="重新讀取最新摘要資料">重新整理</button>
+        <button type="button" class="btn" id="btnTheme" title="切換淺色 / 深色模式">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-strip">
+      <div class="hero-left">
+        <h2>外泌體六大研究主題摘要</h2>
+        <p>
+          本展示視窗彙整外泌體與皮膚科學領域之六大核心主題跨文獻摘要與精選科學文獻核心結論，涵蓋基礎機轉、肌膚與頭皮應用實證、皮膚生理學、產品穩定性開發與法規市場趨勢，提供結構化唯讀檢視。
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 1: 6-Topic Color Card Overview -->
+    <section aria-label="六大主題總覽">
+      <div class="section-head">
+        <h3 class="section-title">六大主題總覽</h3>
+        <span class="section-hint">點擊任一主題卡片，檢視三欄摘要與科學文獻核心結論</span>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </section>
+
+    <!-- Section 2: Topic Summary Tabs + 3-Column Detail Cards -->
+    <section id="topicDetailAnchor" class="detail-anchor" aria-label="主題摘要內容">
+      <div class="topic-strip" id="topicStrip" role="tablist" aria-label="六大研究主題切換"></div>
+      <div id="topicContent" role="tabpanel"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>外泌體研究主題知識庫 · 唯讀展示視窗</span>
+    <span id="footerSyncLabel">內容定期同步更新</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SIX TOPIC DEFINITIONS (Zero progress, counts, or targets)
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: "外泌體基礎認知",
+        code: "01",
+        short: "外泌體基礎",
+        colorVar: "--c-01",
+        scope: "定義、生物合成、分離純化、MISEV 表徵標準、人源／動物／植物來源差異與發炎調節基礎機轉。",
+        fallbackSummary: {
+          consensus: "• 外泌體屬細胞外囊泡（EVs）子集，核心價值在於細胞間訊息傳遞（生長因子、miRNA、蛋白質）。\n• 來源差異（人源 UCMSC vs. 脂肪 ADSC vs. 植物 EV）直接影響生物活性與法規定位。",
+          implications: "• 建立艾萬霖「零歲臍帶間質幹細胞外泌體」與市售他牌來源的科學差異說帖。\n• 強化業務與行銷端對粒徑、標記蛋白（CD9/CD63/CD81）與純度指標的判讀能力。",
+          nextQuestions: "• 補齊 MISEV2023 國際表徵標準全文與檢測門檻對照。\n• 整理人源 vs. 植物來源在作用機轉上的核心證據差距。"
+        }
+      },
+      {
+        id: "肌膚應用與實證",
+        code: "02",
+        short: "肌膚應用",
+        colorVar: "--c-02",
+        scope: "抗老、膠原蛋白增生、抗氧化（NRF2）、屏障修護、醫美術後退紅修復與透皮遞送實證。",
+        fallbackSummary: {
+          consensus: "• UCMSC 外泌體於體外與離體皮膚模型中可促進膠原增生、調節 NRF2 抗氧化防禦路徑。\n• 醫美領域系統性回顧顯示搭配微針／雷射術後導入最具臨床證據支持。",
+          implications: "• 支撐「醫美術後修護安瓶／修護霜」與日常抗老精華的科學實證與功效溝通。\n• 評估植物來源 EV 與人源外泌體雙核配方的協同潛力。",
+          nextQuestions: "• 純外用塗抹（無微針／儀器輔助）之經皮滲透率與有效濃度曲線文獻。\n• 28 天與 56 天人體 IRB 儀器實測設計指標參考。"
+        }
+      },
+      {
+        id: "頭皮與養髮實證",
+        code: "03",
+        short: "頭皮養髮",
+        colorVar: "--c-03",
+        scope: "毛囊週期調控、毛乳頭細胞（DPC）增生、落髮類型臨床實證、頭皮微生態與氧化壓力。",
+        fallbackSummary: {
+          consensus: "• 艾萬霖已發表研究證實 UCMSC 外泌體可促進人類毛乳頭細胞生長。\n• 2025 系統性回顧跨落髮類型比較不同外泌體來源之臨床證據，為養髮產品核心佐證。",
+          implications: "• 對應大眾問卷最受期待的「頭皮／養髮精華」引流單品，且完全避開眼唇黏膜法規邊界。\n• 可延伸規劃白轉黑養髮液與微晶貼片之機轉佐證。",
+          nextQuestions: "• 補充頭皮氧化壓力、毛囊微發炎與白髮機轉相關皮膚科文獻。\n• 彙整養髮類產品人體臨床常見評估指標（髮密度、髮徑、掉髮數）。"
+        }
+      },
+      {
+        id: "皮膚科學基礎",
+        code: "04",
+        short: "皮膚科學",
+        colorVar: "--c-04",
+        scope: "角質層屏障生理、真表皮老化與發炎路徑、透皮吸收物理化學原理、經典抗老活性物背景。",
+        fallbackSummary: {
+          consensus: "• 建立皮膚結構與老化路徑基線，才能精準評估外泌體與其他活性成分（如紅藜、PDRN、胜肽）的互補角色。",
+          implications: "• 作為新品複配設計（外泌體＋常規活性物 Kit）的皮膚生理學依據。\n• 協助撰寫大眾易懂的「讀懂保養」科普專欄。",
+          nextQuestions: "• 補充 500 Dalton 法則與奈米囊泡經皮路徑（細胞間／毛囊路徑）基礎文獻。\n• 補充角質層屏障受損與醫美術後 72 小時修復生理學。"
+        }
+      },
+      {
+        id: "產品開發與穩定性",
+        code: "05",
+        short: "產品穩定性",
+        colorVar: "--c-05",
+        scope: "冷凍／凍乾保存、海藻糖（Trehalose）保護劑、滅菌製程影響、常溫液態穩定性與配方相容性。",
+        fallbackSummary: {
+          consensus: "• 海藻糖可有效防止外泌體聚集與冷凍損傷，並可輔助凍乾後室溫保存。\n• 儲存溫度、緩衝液與凍融次數對 EV 粒徑與生物活性影響顯著。",
+          implications: "• 直接回應代工廠保存溫度限制（-18°C / 1 個月內調製）與常溫液態原料開發瓶頸。\n• 作為低溫射線滅菌與 3 年效期加速安定性試驗的科學設計參考。",
+          nextQuestions: "• 收集防腐劑、界面活性劑、高比例泛醇或油相基底對外泌體膜完整性之影響文獻。\n• 尋找外泌體於無針氣噴儀器高壓下的活性保留研究。"
+        }
+      },
+      {
+        id: "法規標準與市場趨勢",
+        code: "06",
+        short: "法規與市場",
+        colorVar: "--c-06",
+        scope: "TFDA／FDA／歐盟法規演進、個案審查與 PIF、宣稱合規邊界、市場透明度與競品趨勢。",
+        fallbackSummary: {
+          consensus: "• 2025 論文指出市場存在「外泌體革命 vs. 行銷海市蜃樓」落差，消費者對來源安全與透明度高度敏感。",
+          implications: "• 以艾萬霖台灣首家核准人源外泌體的法規門檻作為「生技安全護城河」。\n• 嚴守眼部／黏膜適用邊界與非醫療宣稱紅線，降低廣告違規風險。",
+          nextQuestions: "• 整理 TFDA 115 年最新人源外泌體個案審查修正重點與植物 EV INCI 命名規範。\n• 追蹤韓國、日本、歐美外泌體妝品法規與市場報告。"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE (100% Read-Only from ./summaries.json)
+    // =========================================================================
+    const state = {
+      activeTopic: TOPICS[0].id,
+      summaries: {},
+      papersByTopic: {},
+      syncedAt: "",
+      loadError: ""
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getTopicIndex(topicId) {
+      const idx = TOPICS.findIndex(t => t.id === topicId);
+      return idx >= 0 ? idx : 0;
+    }
+
+    function resolveTopicFromHash() {
+      const rawHash = window.location.hash.replace(/^#/, "");
+      if (!rawHash) return null;
+      const params = new URLSearchParams(rawHash);
+      const val = params.get("topic") || decodeURIComponent(rawHash);
+      const matched = TOPICS.find(t => t.code === val || t.id === val || t.short === val);
+      return matched ? matched.id : null;
+    }
+
+    function updateUrlHash(topic) {
+      const targetHash = `#topic=${topic.code}`;
+      if (window.location.hash !== targetHash) {
+        try {
+          history.replaceState(null, "", targetHash);
+        } catch {
+          window.location.hash = targetHash;
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function formatSyncDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString("zh-TW", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+    }
+
+    function renderSummaryBody(text) {
+      const lines = String(text ?? "")
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        return `<div class="summary-empty">此欄位尚無摘要內容。</div>`;
+      }
+
+      const chunks = [];
+      let listItems = [];
+
+      const flushList = () => {
+        if (listItems.length > 0) {
+          chunks.push(`<ul class="summary-list">${listItems.join("")}</ul>`);
+          listItems = [];
+        }
+      };
+
+      for (const line of lines) {
+        if (/^[•\-*]\s+/.test(line)) {
+          const clean = line.replace(/^[•\-*]\s+/, "");
+          listItems.push(`<li>${escapeHtml(clean)}</li>`);
+        } else if (/^[☐☑]\s+/.test(line)) {
+          listItems.push(`<li class="todo-item">${escapeHtml(line)}</li>`);
+        } else {
+          flushList();
+          chunks.push(`<p class="summary-para">${escapeHtml(line)}</p>`);
+        }
+      }
+      flushList();
+
+      return chunks.join("");
+    }
+
+    // =========================================================================
+    // 3. DATA LOADING (Only fetches sanitized ./summaries.json)
+    // =========================================================================
+    async function loadSummaries(showNotify = false) {
+      try {
+        const res = await fetch(`./summaries.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.summaries = data && typeof data.summaries === "object" && data.summaries !== null
+          ? data.summaries
+          : {};
+        state.papersByTopic = data && typeof data.papersByTopic === "object" && data.papersByTopic !== null
+          ? data.papersByTopic
+          : {};
+        state.syncedAt = typeof data?.syncedAt === "string" ? data.syncedAt : "";
+        state.loadError = "";
+        renderAll();
+        if (showNotify) showToast("已更新最新六大主題摘要");
+      } catch (err) {
+        state.loadError = err.message;
+        renderAll();
+        if (showNotify) showToast("目前顯示內建摘要（讀取失敗：" + err.message + "）");
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERING
+    // =========================================================================
+    function selectTopic(topicId, shouldScroll = false) {
+      const idx = getTopicIndex(topicId);
+      const topic = TOPICS[idx];
+      state.activeTopic = topic.id;
+      updateUrlHash(topic);
+      renderAll();
+
+      if (shouldScroll) {
+        const anchor = document.getElementById("topicDetailAnchor");
+        if (anchor) {
+          const rect = anchor.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.55 || rect.top < 64) {
+            anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+    }
+
+    function renderSyncLabels() {
+      const formatted = formatSyncDate(state.syncedAt);
+      const topLabel = document.getElementById("syncStatusLabel");
+      const footerLabel = document.getElementById("footerSyncLabel");
+
+      if (formatted) {
+        topLabel.textContent = `更新於 ${formatted}`;
+        footerLabel.textContent = `最後同步時間：${formatted}`;
+      } else if (state.loadError) {
+        topLabel.textContent = "顯示內建摘要快照";
+        footerLabel.textContent = "目前顯示內建摘要快照";
+      } else {
+        topLabel.textContent = "唯讀摘要檢視";
+        footerLabel.textContent = "內容定期同步更新";
+      }
+    }
+
+    function renderOverviewGrid() {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = TOPICS.map(t => {
+        const isActive = t.id === state.activeTopic;
+        return `
+          <button
+            type="button"
+            class="overview-card ${isActive ? "active" : ""}"
+            style="--topic-color: var(${t.colorVar});"
+            data-select-topic="${escapeHtml(t.id)}"
+            aria-pressed="${isActive ? "true" : "false"}"
+          >
+            <div class="overview-card-top">
+              <span class="code-badge mono">
+                <i class="dot" style="width:8px;height:8px;background:var(${t.colorVar});"></i>
+                主題 ${t.code}
+              </span>
+              <span class="active-tag">檢視中</span>
+            </div>
+            <h4 class="overview-card-title">${escapeHtml(t.id)}</h4>
+            <p class="overview-card-scope">${escapeHtml(t.scope)}</p>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-select-topic]").forEach(btn => {
+        btn.addEventListener("click", () => selectTopic(btn.dataset.selectTopic, true));
+      });
+    }
+
+    function renderTopicDetail() {
+      const idx = getTopicIndex(state.activeTopic);
+      const t = TOPICS[idx];
+      const prevTopic = TOPICS[(idx - 1 + TOPICS.length) % TOPICS.length];
+      const nextTopic = TOPICS[(idx + 1) % TOPICS.length];
+
+      // Pill strip
+      const strip = document.getElementById("topicStrip");
+      strip.innerHTML = TOPICS.map(item => {
+        const isActive = item.id === t.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive ? "true" : "false"}"
+            class="topic-pill ${isActive ? "active" : ""}"
+            data-tab-topic="${escapeHtml(item.id)}"
+          >
+            <span class="dot" style="background:var(${item.colorVar});"></span>
+            <span>${item.code} ${escapeHtml(item.id)}</span>
+          </button>
+        `;
+      }).join("");
+
+      strip.querySelectorAll("[data-tab-topic]").forEach(btn => {
+        btn.addEventListener("click", () => selectTopic(btn.dataset.tabTopic, false));
+      });
+
+      // Summary data (live summaries.json -> fallbackSummary)
+      const synced = state.summaries[t.id] || {};
+      const sumData = {
+        consensus: synced.consensus || t.fallbackSummary.consensus,
+        implications: synced.implications || t.fallbackSummary.implications,
+        nextQuestions: synced.nextQuestions || t.fallbackSummary.nextQuestions
+      };
+
+      const topicPapers = Array.isArray(state.papersByTopic[t.id]) ? state.papersByTopic[t.id] : [];
+      const papersHtml = topicPapers.length === 0
+        ? `<div class="papers-empty">此主題之科學文獻核心結論持續彙整中。</div>`
+        : `<div class="papers-list">
+            ${topicPapers.map(p => {
+              const safeUrl = typeof p.doiUrl === "string" && /^https?:\/\//i.test(p.doiUrl) ? p.doiUrl : "";
+              const tags = Array.isArray(p.tags) ? p.tags : [];
+              return `
+                <article class="paper-card">
+                  <div class="paper-meta">
+                    ${p.year ? `<span class="paper-year mono">${escapeHtml(p.year)}</span>` : ""}
+                    ${p.subtype ? `<span class="paper-subtype">${escapeHtml(p.subtype)}</span>` : ""}
+                    ${p.journal ? `<span class="paper-journal">${escapeHtml(p.journal)}</span>` : ""}
+                    ${safeUrl ? `<a class="paper-doi-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">原文連結 ↗</a>` : ""}
+                  </div>
+                  <h5 class="paper-title">${escapeHtml(p.title)}</h5>
+                  ${p.takeaway ? `
+                    <div class="paper-takeaway">
+                      <div class="paper-takeaway-label">一句話核心結論</div>
+                      <div class="paper-takeaway-body">${escapeHtml(p.takeaway)}</div>
+                    </div>
+                  ` : ""}
+                  ${tags.length ? `
+                    <div class="paper-tags">
+                      ${tags.map(tg => `<span class="paper-tag">${escapeHtml(tg)}</span>`).join("")}
+                    </div>
+                  ` : ""}
+                </article>
+              `;
+            }).join("")}
+          </div>`;
+
+      const content = document.getElementById("topicContent");
+      content.style.setProperty("--topic-color", `var(${t.colorVar})`);
+      content.innerHTML = `
+        <div class="topic-header-card">
+          <div class="topic-header-main">
+            <div class="topic-header-title">
+              <span class="dot" style="width:12px;height:12px;background:var(${t.colorVar});"></span>
+              <h3>${t.code}｜${escapeHtml(t.id)}</h3>
+            </div>
+            <p class="topic-header-scope">${escapeHtml(t.scope)}</p>
+          </div>
+          <div class="topic-nav-btns">
+            <button type="button" class="btn" data-nav-topic="${escapeHtml(prevTopic.id)}">
+              ← ${prevTopic.code} ${escapeHtml(prevTopic.short)}
+            </button>
+            <button type="button" class="btn" data-nav-topic="${escapeHtml(nextTopic.id)}">
+              ${nextTopic.code} ${escapeHtml(nextTopic.short)} →
+            </button>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-box">
+            <div class="summary-box-head">
+              <span class="summary-step mono">一</span>
+              <h4>核心知識與跨文獻共識</h4>
+            </div>
+            <div class="summary-body">${renderSummaryBody(sumData.consensus)}</div>
+          </article>
+
+          <article class="summary-box">
+            <div class="summary-box-head">
+              <span class="summary-step mono">二</span>
+              <h4>對產品開發／行銷／法規啟示</h4>
+            </div>
+            <div class="summary-body">${renderSummaryBody(sumData.implications)}</div>
+          </article>
+
+          <article class="summary-box">
+            <div class="summary-box-head">
+              <span class="summary-step mono">三</span>
+              <h4>待解問題與下一步檢索方向</h4>
+            </div>
+            <div class="summary-body">${renderSummaryBody(sumData.nextQuestions)}</div>
+          </article>
+        </div>
+
+        <section class="papers-section" aria-label="精選科學文獻與核心結論">
+          <div class="papers-section-head">
+            <div>
+              <h4 class="papers-section-title">精選科學文獻與核心結論</h4>
+              <p class="papers-section-desc">本主題已整理之科學文獻與一句話核心結論</p>
+            </div>
+          </div>
+          ${papersHtml}
+        </section>
+      `;
+
+      content.querySelectorAll("[data-nav-topic]").forEach(btn => {
+        btn.addEventListener("click", () => selectTopic(btn.dataset.navTopic, false));
+      });
+    }
+
+    function renderAll() {
+      renderSyncLabels();
+      renderOverviewGrid();
+      renderTopicDetail();
+    }
+
+    // =========================================================================
+    // 5. INIT
+    // =========================================================================
+    function init() {
+      const savedTheme = localStorage.getItem("exo100_showcase_theme_v1");
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.getElementById("btnTheme").textContent = "淺色";
+      }
+
+      const initialTopic = resolveTopicFromHash();
+      if (initialTopic) {
+        state.activeTopic = initialTopic;
+      }
+
+      window.addEventListener("hashchange", () => {
+        const fromHash = resolveTopicFromHash();
+        if (fromHash && fromHash !== state.activeTopic) {
+          state.activeTopic = fromHash;
+          renderAll();
+        }
+      });
+
+      document.getElementById("btnRefresh").addEventListener("click", () => loadSummaries(true));
+
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem("exo100_showcase_theme_v1", "light");
+          document.getElementById("btnTheme").textContent = "深色";
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem("exo100_showcase_theme_v1", "dark");
+          document.getElementById("btnTheme").textContent = "淺色";
+        }
+      });
+
+      renderAll();
+      loadSummaries(false);
+    }
+
+    init();
+  </script>
+</body>
+</html>
